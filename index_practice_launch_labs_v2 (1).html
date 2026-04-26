@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Launch Labs | Launch Your Private Practice in 90 Days</title>
+<meta name="description" content="From credentialing to clients. We guide therapists and psychiatric nurse practitioners through every step of launching a successful private practice.">
+<meta property="og:title" content="Practice Launch Labs | Launch Your Private Practice in 90 Days">
+<meta property="og:description" content="Website, billing, credentialing, marketing — we handle everything so you can focus on your clients.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS ─────────────────────────────── */
+:root {
+  --blue:       #0066CC;
+  --blue-dark:  #003D99;
+  --blue-deep:  #00297A;
+  --orange:     #FF6B35;
+  --orange-dark:#E55520;
+  --white:      #FFFFFF;
+  --gray-50:    #F8F9FC;
+  --gray-100:   #F2F4F8;
+  --gray-200:   #E4E8EF;
+  --gray-400:   #9CA3AF;
+  --gray-600:   #6B7280;
+  --gray-800:   #1F2937;
+  --gray-900:   #111827;
+  --ink:        #0F172A;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  32px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06);
+  --shadow-xl:  0 24px 64px rgba(0,0,0,.12);
+
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+  --max-w: 1120px;
+  --px: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ─── RESET & BASE ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ─── UTILITY ───────────────────────────────────── */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--px); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ─── PAGE VISIBILITY ───────────────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── BUTTONS ───────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .8rem 1.75rem; border-radius: 50px; font-size: .95rem; font-weight: 600;
+  letter-spacing: .01em; transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--orange); color: var(--white); box-shadow: 0 4px 18px rgba(255,107,53,.35); }
+.btn-primary:hover { background: var(--orange-dark); box-shadow: 0 8px 24px rgba(255,107,53,.45); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.55); }
+.btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.9); }
+.btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 4px 18px rgba(0,102,204,.28); }
+.btn-blue:hover { background: var(--blue-dark); box-shadow: 0 8px 24px rgba(0,102,204,.38); }
+.btn-ghost { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+.btn-ghost:hover { background: var(--blue); color: var(--white); }
+.btn-lg { padding: 1rem 2.25rem; font-size: 1.05rem; }
+.btn-sm { padding: .55rem 1.25rem; font-size: .875rem; }
+
+/* ─── HEADER / NAV ──────────────────────────────── */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--gray-200);
+  transition: box-shadow var(--transition);
+}
+#header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px; gap: 2rem;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: .6rem; font-family: var(--font-display);
+  font-size: 1.4rem; color: var(--blue); flex-shrink: 0;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; align-items: center; gap: .25rem; }
+.nav-link {
+  padding: .4rem .85rem; border-radius: 50px; font-size: .9rem; font-weight: 500;
+  color: var(--gray-600); transition: color var(--transition), background var(--transition);
+}
+.nav-link:hover, .nav-link.active { color: var(--blue); background: rgba(0,102,204,.07); }
+.nav-cta { margin-left: .75rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: .5rem; cursor: pointer; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed; inset: 68px 0 0 0; background: var(--white);
+  z-index: 999; padding: 1.5rem var(--px); flex-direction: column; gap: .5rem;
+  border-top: 1px solid var(--gray-200);
+}
+.mobile-menu.open { display: flex; }
+.mobile-link {
+  display: block; padding: .85rem 1rem; border-radius: var(--radius-md);
+  font-size: 1rem; font-weight: 500; color: var(--gray-800); transition: background var(--transition);
+}
+.mobile-link:hover { background: var(--gray-100); }
+.mobile-menu .btn { margin-top: 1rem; justify-content: center; }
+
+/* ─── SECTION SHARED ────────────────────────────── */
+section { padding: clamp(4rem, 8vw, 7rem) 0; }
+.section-label {
+  display: inline-block; padding: .35rem .9rem; border-radius: 50px;
+  background: rgba(0,102,204,.08); color: var(--blue); font-size: .8rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.18; color: var(--ink); margin-bottom: 1rem; }
+.section-sub { font-size: 1.1rem; color: var(--gray-600); max-width: 580px; line-height: 1.7; margin-bottom: 2.5rem; }
+.section-center { text-align: center; }
+.section-center .section-sub { margin-left: auto; margin-right: auto; }
+
+/* ─── HERO ──────────────────────────────────────── */
+#hero {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 55%, #0080FF 100%);
+  padding-top: calc(68px + clamp(4rem,8vw,6rem)); padding-bottom: clamp(4rem,8vw,6rem);
+  position: relative; overflow: hidden;
+}
+#hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 75% 50%, rgba(0,128,255,.25) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(0,41,122,.4) 0%, transparent 50%);
+}
+#hero::after {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: rgba(255,255,255,.04); pointer-events: none;
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 1rem;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 50px;
+  color: rgba(255,255,255,.9); font-size: .82rem; font-weight: 500; margin-bottom: 1.5rem;
+  letter-spacing: .04em;
+}
+.hero-badge::before { content: '●'; color: #4ADE80; font-size: .65rem; }
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.12; color: var(--white); margin-bottom: 1.25rem;
+}
+.hero-title em { color: rgba(255,255,255,.75); font-style: italic; }
+.hero-sub { font-size: 1.15rem; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 2rem; max-width: 500px; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 2.5rem; }
+.hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); }
+.stat { display: flex; flex-direction: column; gap: .25rem; }
+.stat-num { font-family: var(--font-display); font-size: 1.75rem; color: var(--white); }
+.stat-label { font-size: .8rem; color: rgba(255,255,255,.6); letter-spacing: .04em; }
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-card-stack { position: relative; width: 100%; max-width: 420px; }
+.hero-card {
+  background: rgba(255,255,255,.1); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-xl);
+  padding: 2rem; color: var(--white);
+}
+.hero-card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.avatar-ring { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,#4ADE80,#22D3EE); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.hero-card-name { font-weight: 600; font-size: .95rem; }
+.hero-card-role { font-size: .8rem; opacity: .7; }
+.hero-card-steps { display: flex; flex-direction: column; gap: .75rem; }
+.hcs { display: flex; align-items: center; gap: .75rem; }
+.hcs-dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .65rem; }
+.hcs-dot.done { background: #4ADE80; color: var(--ink); }
+.hcs-text { font-size: .875rem; opacity: .85; }
+.hero-card-float {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--white); border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-xl); display: flex; align-items: center; gap: .75rem;
+}
+.float-icon { width: 40px; height: 40px; background: rgba(74,222,128,.15); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.float-label { font-size: .75rem; color: var(--gray-600); }
+.float-value { font-weight: 700; color: var(--ink); font-size: .95rem; }
+
+/* ─── SERVICES CARDS ────────────────────────────── */
+#services-intro { background: var(--white); }
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.card {
+  background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius-xl);
+  padding: 2rem; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--gray-400); }
+.card.featured {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+  color: var(--white); border-color: transparent; box-shadow: var(--shadow-lg);
+  transform: scale(1.03); position: relative;
+}
+.card.featured:hover { transform: scale(1.03) translateY(-5px); box-shadow: var(--shadow-xl); }
+.card-badge {
+  display: inline-block; padding: .3rem .85rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem;
+}
+.featured .card-badge { background: var(--orange); color: var(--white); }
+.card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.card-name { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: .35rem; }
+.featured .card-name { color: var(--white); }
+.card-price { font-size: 1.5rem; font-weight: 700; margin-bottom: .25rem; color: var(--blue); }
+.featured .card-price { color: rgba(255,255,255,.9); }
+.card-price-note { font-size: .8rem; color: var(--gray-400); margin-bottom: 1.25rem; }
+.featured .card-price-note { color: rgba(255,255,255,.6); }
+.card-divider { height: 1px; background: var(--gray-200); margin: 1rem 0; }
+.featured .card-divider { background: rgba(255,255,255,.15); }
+.check-list { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.75rem; flex: 1; }
+.check-item { display: flex; align-items: flex-start; gap: .6rem; font-size: .9rem; line-height: 1.5; }
+.check-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .65rem; margin-top: .15rem; }
+.check-icon.blue { background: rgba(0,102,204,.12); color: var(--blue); }
+.check-icon.white { background: rgba(255,255,255,.2); color: var(--white); }
+.card .btn { margin-top: auto; }
+
+/* ─── PROBLEM SECTION ───────────────────────────── */
+#problem { background: var(--gray-50); }
+.problem-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.problem-list { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+.problem-item {
+  display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem;
+  background: var(--white); border-radius: var(--radius-md); border-left: 3px solid var(--orange);
+  box-shadow: var(--shadow-sm);
+}
+.problem-icon { font-size: 1.2rem; flex-shrink: 0; }
+.problem-text { font-size: .95rem; color: var(--gray-800); line-height: 1.5; }
+.problem-extra { background: var(--white); border-radius: var(--radius-md); padding: 1.5rem; border: 1.5px solid var(--gray-200); margin-top: 1.5rem; }
+.problem-extra p { font-size: .95rem; color: var(--gray-600); line-height: 1.7; }
+.problem-callout {
+  background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+  border-radius: var(--radius-xl); padding: 2.5rem; color: var(--white); position: sticky; top: 100px;
+}
+.callout-title { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1rem; }
+.callout-points { display: flex; flex-direction: column; gap: .85rem; }
+.callout-pt { display: flex; align-items: flex-start; gap: .75rem; font-size: .9rem; color: rgba(255,255,255,.85); line-height: 1.5; }
+.callout-pt::before { content: '→'; color: #4ADE80; flex-shrink: 0; }
+.callout-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.15); }
+.callout-quote { font-family: var(--font-display); font-size: 1.1rem; font-style: italic; color: rgba(255,255,255,.9); }
+
+/* ─── SOLUTION ──────────────────────────────────── */
+#solution { background: var(--white); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.feat-card {
+  padding: 1.5rem; border-radius: var(--radius-lg); background: var(--gray-50);
+  border: 1.5px solid var(--gray-200); transition: all var(--transition);
+}
+.feat-card:hover { background: rgba(0,102,204,.04); border-color: rgba(0,102,204,.25); }
+.feat-num { font-family: var(--font-display); font-size: 2rem; color: rgba(0,102,204,.15); margin-bottom: .5rem; }
+.feat-title { font-weight: 600; font-size: .95rem; color: var(--ink); margin-bottom: .4rem; }
+.feat-desc { font-size: .875rem; color: var(--gray-600); line-height: 1.6; }
+
+/* ─── PHASES ────────────────────────────────────── */
+#phases { background: var(--gray-50); }
+.phases-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.phase-card {
+  background: var(--white); border-radius: var(--radius-xl); padding: 1.75rem;
+  border: 1.5px solid var(--gray-200); transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.phase-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
+.phase-num {
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-family: var(--font-display); font-size: 3.5rem; color: rgba(0,102,204,.06); line-height: 1;
+}
+.phase-week { font-size: .75rem; font-weight: 600; color: var(--orange); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .75rem; }
+.phase-icon { font-size: 1.8rem; margin-bottom: .75rem; }
+.phase-title { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 1rem; color: var(--ink); }
+.phase-items { display: flex; flex-direction: column; gap: .6rem; }
+.phase-item { display: flex; align-items: flex-start; gap: .5rem; font-size: .85rem; color: var(--gray-600); line-height: 1.4; }
+.phase-item::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: .05rem; }
+.phases-result {
+  margin-top: 2.5rem; text-align: center; padding: 1.75rem;
+  background: linear-gradient(135deg, var(--blue-deep), var(--blue)); border-radius: var(--radius-xl);
+  color: var(--white); font-family: var(--font-display); font-size: 1.5rem;
+}
+
+/* ─── CASE STUDIES ──────────────────────────────── */
+#results { background: var(--white); }
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.cs-card {
+  background: var(--gray-50); border-radius: var(--radius-xl); padding: 2.5rem;
+  border: 1.5px solid var(--gray-200); transition: all var(--transition);
+}
+.cs-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
+.cs-tag { display: inline-block; padding: .3rem .8rem; background: rgba(0,102,204,.1); color: var(--blue); border-radius: 50px; font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.25rem; }
+.cs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0; }
+.cs-col-label { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--gray-400); margin-bottom: .35rem; }
+.cs-col-val { font-size: .9rem; color: var(--gray-800); line-height: 1.5; }
+.cs-result { background: rgba(0,102,204,.05); border-radius: var(--radius-md); padding: 1rem; margin: 1.25rem 0; }
+.cs-result-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); margin-bottom: .35rem; }
+.cs-result-val { font-size: .9rem; font-weight: 600; color: var(--ink); }
+.cs-quote { border-left: 3px solid var(--orange); padding-left: 1rem; margin-top: 1.25rem; }
+.cs-quote blockquote { font-style: italic; font-size: .9rem; color: var(--gray-600); line-height: 1.6; margin-bottom: .5rem; }
+.cs-quote cite { font-size: .8rem; font-weight: 600; color: var(--gray-800); }
+
+/* ─── WHO WE WORK WITH ──────────────────────────── */
+#who { background: var(--gray-50); }
+.who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.who-card {
+  background: var(--white); border-radius: var(--radius-xl); padding: 2rem;
+  border: 1.5px solid var(--gray-200); transition: all var(--transition);
+}
+.who-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gray-400); }
+.who-num { font-family: var(--font-display); font-size: 3rem; color: rgba(0,102,204,.1); line-height: 1; margin-bottom: .75rem; }
+.who-title { font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: .5rem; }
+.who-desc { font-size: .875rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 1.25rem; }
+.who-traits { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.25rem; }
+.who-trait { font-size: .85rem; color: var(--gray-600); display: flex; align-items: flex-start; gap: .5rem; }
+.who-trait::before { content: '→'; color: var(--blue); flex-shrink: 0; }
+.who-solution { background: var(--gray-50); border-radius: var(--radius-md); padding: .85rem 1rem; margin-top: auto; }
+.who-solution-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--orange); margin-bottom: .2rem; }
+.who-solution-text { font-size: .85rem; font-weight: 600; color: var(--ink); }
+
+/* ─── PRICING ───────────────────────────────────── */
+#pricing-section { background: var(--white); }
+.pricing-tabs { display: flex; gap: .5rem; background: var(--gray-100); padding: .35rem; border-radius: 50px; margin-bottom: 3rem; width: fit-content; }
+.pricing-tab {
+  padding: .55rem 1.5rem; border-radius: 50px; font-size: .9rem; font-weight: 500;
+  color: var(--gray-600); transition: all var(--transition); cursor: pointer;
+}
+.pricing-tab.active { background: var(--white); color: var(--ink); box-shadow: var(--shadow-sm); font-weight: 600; }
+.pricing-panel { display: none; }
+.pricing-panel.active { display: block; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.price-card {
+  background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius-xl);
+  padding: 2rem; display: flex; flex-direction: column; transition: all var(--transition);
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.price-card.popular {
+  background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+  color: var(--white); border-color: transparent; transform: scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+.price-card.popular:hover { transform: scale(1.02) translateY(-4px); }
+.price-badge {
+  display: inline-block; padding: .25rem .75rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.price-badge.badge-starter { background: var(--gray-100); color: var(--gray-600); }
+.price-badge.badge-popular { background: var(--orange); color: var(--white); }
+.price-badge.badge-premium { background: rgba(0,102,204,.1); color: var(--blue); }
+.popular .price-badge.badge-popular { background: rgba(255,255,255,.2); color: var(--white); }
+.price-name { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .5rem; }
+.popular .price-name { color: var(--white); }
+.price-amount { font-size: 2.25rem; font-weight: 800; color: var(--blue); margin-bottom: .2rem; }
+.popular .price-amount { color: var(--white); }
+.price-period { font-size: .82rem; color: var(--gray-400); margin-bottom: 1.5rem; }
+.popular .price-period { color: rgba(255,255,255,.6); }
+.price-divider { height: 1px; background: var(--gray-200); margin: 1rem 0; }
+.popular .price-divider { background: rgba(255,255,255,.15); }
+.price-features { display: flex; flex-direction: column; gap: .65rem; flex: 1; margin-bottom: 1.75rem; }
+.price-feat { display: flex; align-items: flex-start; gap: .65rem; font-size: .875rem; line-height: 1.45; }
+.price-feat-icon { flex-shrink: 0; font-size: .75rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: .1rem; }
+.price-feat-icon.blue { background: rgba(0,102,204,.1); color: var(--blue); }
+.price-feat-icon.white { background: rgba(255,255,255,.15); color: var(--white); }
+.perf-card {
+  margin-top: 2rem; background: var(--gray-50); border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-xl); padding: 2.5rem; display: grid;
+  grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: center;
+}
+.perf-main .price-amount { font-size: 3rem; }
+.perf-how h4 { font-weight: 700; margin-bottom: .75rem; }
+.perf-how ul { display: flex; flex-direction: column; gap: .5rem; }
+.perf-how li { font-size: .875rem; color: var(--gray-600); display: flex; gap: .5rem; }
+.perf-how li::before { content: '✓'; color: var(--blue); font-weight: 700; }
+.perf-cta { text-align: center; }
+.perf-cta p { font-size: .85rem; color: var(--gray-500); margin-top: .75rem; }
+
+/* ─── FAQ ────────────────────────────────────────── */
+#faq-section { background: var(--gray-50); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.faq-item {
+  background: var(--white); border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200);
+  overflow: hidden; transition: border-color var(--transition);
+}
+.faq-item.open { border-color: var(--blue); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.5rem; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: .95rem; color: var(--ink); gap: 1rem;
+  transition: background var(--transition);
+}
+.faq-q:hover { background: var(--gray-50); }
+.faq-chevron { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; transition: all var(--transition); font-size: .75rem; }
+.faq-item.open .faq-chevron { background: var(--blue); color: var(--white); transform: rotate(180deg); }
+.faq-a { display: none; padding: 0 1.5rem 1.25rem; font-size: .9rem; color: var(--gray-600); line-height: 1.7; }
+.faq-item.open .faq-a { display: block; }
+
+/* ─── FINAL CTA ─────────────────────────────────── */
+#cta-final {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 60%, #0080FF 100%);
+  text-align: center; padding: clamp(5rem, 10vw, 8rem) 0; position: relative; overflow: hidden;
+}
+#cta-final::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.06) 0%, transparent 60%);
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-title { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--white); margin-bottom: 1rem; }
+.cta-sub { font-size: 1.1rem; color: rgba(255,255,255,.8); max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-email { margin-top: 1.25rem; font-size: .875rem; color: rgba(255,255,255,.65); }
+.cta-email a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ─── FOOTER ────────────────────────────────────── */
+footer {
+  background: var(--gray-900); color: rgba(255,255,255,.7); padding: 4rem 0 2rem;
+}
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand .nav-logo { font-size: 1.3rem; margin-bottom: 1rem; }
+.footer-desc { font-size: .875rem; line-height: 1.7; max-width: 280px; }
+.footer-col h4 { color: var(--white); font-size: .875rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1rem; }
+.footer-links { display: flex; flex-direction: column; gap: .5rem; }
+.footer-link { font-size: .875rem; color: rgba(255,255,255,.6); transition: color var(--transition); }
+.footer-link:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 1rem; }
+.footer-copy { font-size: .82rem; color: rgba(255,255,255,.4); }
+
+/* ─── BACK TO TOP ───────────────────────────────── */
+#btt {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  width: 44px; height: 44px; background: var(--blue); color: var(--white);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  font-size: 1.1rem; cursor: pointer;
+}
+#btt.visible { opacity: 1; pointer-events: all; }
+#btt:hover { transform: translateY(-3px); }
+
+/* ─── INNER PAGES ───────────────────────────────── */
+.page-hero {
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+  padding: calc(68px + 4rem) 0 4rem; text-align: center; color: var(--white);
+}
+.page-hero-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .75rem; }
+.page-hero-sub { font-size: 1.1rem; color: rgba(255,255,255,.8); max-width: 560px; margin: 0 auto; }
+
+/* About */
+.about-story { padding: clamp(4rem,8vw,6rem) 0; background: var(--white); }
+.about-inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+.about-sidebar { position: sticky; top: 100px; }
+.about-photo {
+  width: 100%; aspect-ratio: 3/4; border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+  display: flex; align-items: center; justify-content: center; font-size: 4rem;
+  overflow: hidden; margin-bottom: 1.5rem;
+}
+.about-quick { display: flex; flex-direction: column; gap: .75rem; }
+.about-quick-item { display: flex; align-items: center; gap: .75rem; font-size: .875rem; color: var(--gray-600); }
+.about-quick-item strong { color: var(--ink); }
+.about-content h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 1.25rem; }
+.about-content p { font-size: 1rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.25rem; }
+.values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+.value-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.75rem; border: 1.5px solid var(--gray-200); transition: all var(--transition); }
+.value-card:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+.value-icon { font-size: 1.5rem; margin-bottom: .75rem; }
+.value-title { font-weight: 700; font-size: .95rem; color: var(--ink); margin-bottom: .4rem; }
+.value-desc { font-size: .875rem; color: var(--gray-600); line-height: 1.6; }
+
+/* Services detail */
+.service-detail { padding: clamp(4rem,8vw,6rem) 0; border-bottom: 1px solid var(--gray-200); }
+.service-detail:last-of-type { border-bottom: none; }
+.service-detail-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.service-detail-inner.reverse { direction: rtl; }
+.service-detail-inner.reverse > * { direction: ltr; }
+.service-label { display: inline-block; padding: .3rem .8rem; background: rgba(0,102,204,.08); color: var(--blue); border-radius: 50px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem; }
+.service-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 1rem; }
+.service-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
+.service-items { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.service-item { padding: 1rem; background: var(--gray-50); border-radius: var(--radius-md); border: 1px solid var(--gray-200); }
+.service-item-icon { font-size: 1.2rem; margin-bottom: .4rem; }
+.service-item-title { font-weight: 600; font-size: .875rem; color: var(--ink); margin-bottom: .25rem; }
+.service-item-desc { font-size: .8rem; color: var(--gray-600); line-height: 1.5; }
+.service-visual {
+  background: linear-gradient(135deg, var(--gray-100), var(--gray-50));
+  border-radius: var(--radius-xl); padding: 2.5rem; border: 1.5px solid var(--gray-200);
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.sv-metric { background: var(--white); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+.sv-metric-num { font-family: var(--font-display); font-size: 2rem; color: var(--blue); }
+.sv-metric-label { font-size: .8rem; color: var(--gray-500); }
+
+/* Contact */
+.contact-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; padding: clamp(4rem,8vw,6rem) 0; }
+.contact-sidebar { position: sticky; top: 100px; }
+.contact-info-box { background: var(--gray-50); border-radius: var(--radius-xl); padding: 2rem; border: 1.5px solid var(--gray-200); margin-bottom: 1.5rem; }
+.contact-info-title { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem; }
+.steps-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.step-row { display: flex; align-items: flex-start; gap: 1rem; }
+.step-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; flex-shrink: 0; }
+.step-body h4 { font-weight: 700; font-size: .9rem; margin-bottom: .25rem; }
+.step-body p { font-size: .8rem; color: var(--gray-600); line-height: 1.5; }
+.contact-form-box { background: var(--white); border-radius: var(--radius-xl); padding: 2.5rem; border: 1.5px solid var(--gray-200); box-shadow: var(--shadow-md); }
+.form-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: .5rem; }
+.form-sub { font-size: .9rem; color: var(--gray-600); margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 1rem; }
+label { display: block; font-size: .82rem; font-weight: 600; color: var(--gray-800); margin-bottom: .4rem; letter-spacing: .02em; }
+input, select, textarea {
+  width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md);
+  font-size: .9rem; font-family: var(--font-sans); color: var(--ink); background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,204,.1); }
+input.error, select.error, textarea.error { border-color: #EF4444; }
+textarea { resize: vertical; min-height: 120px; }
+.form-note { font-size: .8rem; color: var(--gray-400); margin-top: .25rem; }
+.form-success {
+  display: none; background: rgba(74,222,128,.12); border: 1.5px solid rgba(74,222,128,.3);
+  border-radius: var(--radius-md); padding: 1.25rem; color: #166534; font-size: .9rem; text-align: center; margin-top: 1rem;
+}
+.form-success.show { display: block; }
+.required { color: var(--orange); margin-left: .15rem; }
+
+/* ─── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.anim-fadeup { opacity: 0; animation: fadeUp .6s ease forwards; }
+.anim-delay-1 { animation-delay: .1s; }
+.anim-delay-2 { animation-delay: .2s; }
+.anim-delay-3 { animation-delay: .3s; }
+.anim-delay-4 { animation-delay: .4s; }
+.anim-delay-5 { animation-delay: .5s; }
+.scroll-reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-inner { gap: 2.5rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  :root { --px: 1.25rem; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .cards-grid, .features-grid, .who-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .card.featured { transform: none; }
+  .price-card.popular { transform: none; }
+  .phases-grid { grid-template-columns: 1fr 1fr; }
+  .problem-inner { grid-template-columns: 1fr; }
+  .cs-grid { grid-template-columns: 1fr; }
+  .cs-row { grid-template-columns: 1fr; }
+  .about-inner { grid-template-columns: 1fr; }
+  .about-sidebar { position: static; }
+  .about-photo { aspect-ratio: 1; max-width: 280px; margin-bottom: 1.5rem; }
+  .service-detail-inner { grid-template-columns: 1fr; }
+  .service-detail-inner.reverse { direction: ltr; }
+  .service-items { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-sidebar { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+  .perf-card { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-stats { gap: 1.25rem; }
+  .phases-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────── -->
+<header id="header" role="banner">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a href="#" class="nav-logo" onclick="showPage('home')" aria-label="Practice Launch Labs Home">
+        Practice Launch <span>Labs</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="#" class="nav-link active" onclick="showPage('home')" role="listitem">Home</a>
+        <a href="#" class="nav-link" onclick="showPage('about')" role="listitem">About</a>
+        <a href="#" class="nav-link" onclick="showPage('services')" role="listitem">Services</a>
+        <a href="#" class="nav-link" onclick="showPage('pricing')" role="listitem">Pricing</a>
+        <a href="#" class="nav-link" onclick="showPage('faq')" role="listitem">FAQ</a>
+      </div>
+      <a href="#" class="btn btn-primary btn-sm nav-cta" onclick="showPage('contact')">Book Free Consultation</a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── MOBILE MENU ────────────────────────────── -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#" class="mobile-link" onclick="showPage('home');closeMobile()">Home</a>
+  <a href="#" class="mobile-link" onclick="showPage('about');closeMobile()">About</a>
+  <a href="#" class="mobile-link" onclick="showPage('services');closeMobile()">Services</a>
+  <a href="#" class="mobile-link" onclick="showPage('pricing');closeMobile()">Pricing</a>
+  <a href="#" class="mobile-link" onclick="showPage('faq');closeMobile()">FAQ</a>
+  <a href="#" class="btn btn-primary" onclick="showPage('contact');closeMobile()">Book Free Consultation</a>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════════════ -->
+<main id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge anim-fadeup">Trusted by Therapists & PMHNPs</div>
+          <h1 class="hero-title anim-fadeup anim-delay-1" id="hero-heading">
+            Launch Your Private<br>Practice in <em>90 Days.</em><br>We Handle Everything.
+          </h1>
+          <p class="hero-sub anim-fadeup anim-delay-2">From credentialing to clients. Website, billing, marketing — we guide every step so you can focus on what you do best.</p>
+          <div class="hero-actions anim-fadeup anim-delay-3">
+            <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Start Your Free Consultation</a>
+            <a href="#" class="btn btn-outline btn-lg" onclick="showPage('services')">See How It Works</a>
+          </div>
+          <div class="hero-stats anim-fadeup anim-delay-4">
+            <div class="stat"><span class="stat-num">90</span><span class="stat-label">Day Launch Timeline</span></div>
+            <div class="stat"><span class="stat-num">$0</span><span class="stat-label">Marketing Upfront Cost</span></div>
+            <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Done-With-You Support</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-stack">
+            <div class="hero-card">
+              <div class="hero-card-top">
+                <div class="avatar-ring">👩‍⚕️</div>
+                <div>
+                  <div class="hero-card-name">Dr. Sarah M., PMHNP</div>
+                  <div class="hero-card-role">Delaware • Launched in 87 Days</div>
+                </div>
+              </div>
+              <div class="hero-card-steps">
+                <div class="hcs"><div class="hcs-dot done">✓</div><span class="hcs-text">Business structure & credentials</span></div>
+                <div class="hcs"><div class="hcs-dot done">✓</div><span class="hcs-text">Website & EHR setup complete</span></div>
+                <div class="hcs"><div class="hcs-dot done">✓</div><span class="hcs-text">Insurance paneling approved</span></div>
+                <div class="hcs"><div class="hcs-dot done">✓</div><span class="hcs-text">First patients booked 🎉</span></div>
+              </div>
+            </div>
+            <div class="hero-card-float">
+              <div class="float-icon">📅</div>
+              <div>
+                <div class="float-label">New Booking</div>
+                <div class="float-value">Patient booked today</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE WAYS WE HELP -->
+  <section id="services-intro" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">Our Services</span>
+        <h2 class="section-title" id="services-heading">Choose Your Path to Private Practice</h2>
+        <p class="section-sub">Whether you need a website, full launch support, or a steady stream of patients — we have a path for you.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card scroll-reveal">
+          <div class="card-icon" aria-hidden="true">🌐</div>
+          <div class="card-name">Website Design</div>
+          <div class="card-price">$300</div>
+          <div class="card-price-note">One-time project</div>
+          <div class="card-divider"></div>
+          <ul class="check-list" aria-label="Included features">
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Custom website design</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Mobile responsive</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Online booking integration</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>SEO basics included</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>2 rounds of revisions</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>30 days of support</li>
+          </ul>
+          <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Build My Website</a>
+        </div>
+
+        <div class="card featured scroll-reveal" aria-label="Most popular service">
+          <div class="card-badge">⭐ Most Popular</div>
+          <div class="card-icon" aria-hidden="true">🚀</div>
+          <div class="card-name">Launch Complete</div>
+          <div class="card-price" style="color:rgba(255,255,255,.9)">$1,500</div>
+          <div class="card-price-note">90-day program — most popular</div>
+          <div class="card-divider"></div>
+          <ul class="check-list" aria-label="Included features">
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Credentialing guidance & support</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Billing & EHR setup</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Professional website included</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Weekly coaching calls (4–8)</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Marketing strategy development</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>Done-with-you support</li>
+            <li class="check-item"><span class="check-icon white" aria-hidden="true">✓</span>90-day timeline to fully launched</li>
+          </ul>
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">Start My Launch Program</a>
+        </div>
+
+        <div class="card scroll-reveal">
+          <div class="card-icon" aria-hidden="true">📈</div>
+          <div class="card-name">Performance-Based Marketing</div>
+          <div class="card-price">$100 / patient</div>
+          <div class="card-price-note">No upfront cost</div>
+          <div class="card-divider"></div>
+          <ul class="check-list" aria-label="Included features">
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>We handle all marketing costs</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Ads, SEO, content & outreach</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>You only pay per booking</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>No upfront cost to you</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Minimum 5 patients/month</li>
+            <li class="check-item"><span class="check-icon blue" aria-hidden="true">✓</span>Ongoing optimization included</li>
+          </ul>
+          <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Let's Fill Your Caseload</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" aria-labelledby="problem-heading">
+    <div class="container">
+      <div class="problem-inner">
+        <div class="scroll-reveal">
+          <span class="section-label">Sound Familiar?</span>
+          <h2 class="section-title" id="problem-heading">You've Built Your Practice. Your Website Shouldn't Be Holding You Back.</h2>
+          <ul class="problem-list" aria-label="Common problems">
+            <li class="problem-item"><span class="problem-icon" aria-hidden="true">😓</span><span class="problem-text">A generic template that looks like every other therapist's site</span></li>
+            <li class="problem-item"><span class="problem-icon" aria-hidden="true">🖱️</span><span class="problem-text">Getting clicks but no actual client inquiries</span></li>
+            <li class="problem-item"><span class="problem-icon" aria-hidden="true">💸</span><span class="problem-text">Missing critical information (like your rates) that scares people away</span></li>
+            <li class="problem-item"><span class="problem-icon" aria-hidden="true">🔍</span><span class="problem-text">Not showing up in Google searches when people need you</span></li>
+          </ul>
+          <div class="problem-extra">
+            <p>But even if you get your website right, you're still stuck with: credentialing confusion, billing setup nightmare, no clear roadmap, wasting money on wrong vendors, months of unproductive setup time, and still no clients after launch.</p>
+            <p style="margin-top:.75rem; font-weight:600; color:var(--ink);">You need more than a website. You need a launch partner.</p>
+          </div>
+        </div>
+        <div class="scroll-reveal">
+          <div class="problem-callout" role="complementary" aria-label="Our solution">
+            <div class="callout-title">The Good News</div>
+            <div class="callout-points">
+              <div class="callout-pt">Your website can be a 24/7 client acquisition machine</div>
+              <div class="callout-pt">Credentialing doesn't have to take 6+ months with the right guidance</div>
+              <div class="callout-pt">You can launch fully credentialed in 90 days with a clear plan</div>
+              <div class="callout-pt">Patients can find you on Google when you need them to</div>
+              <div class="callout-pt">You can fill your caseload without paying for marketing upfront</div>
+            </div>
+            <div class="callout-bottom">
+              <p class="callout-quote">"Having someone who understands both the clinical and business side made all the difference. My caseload filled faster than I expected."</p>
+              <p style="color:rgba(255,255,255,.6);font-size:.8rem;margin-top:.5rem">— PMHNP, Delaware</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" aria-labelledby="solution-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title" id="solution-heading">A Complete Practice Launch Partner</h2>
+        <p class="section-sub">We don't just build websites. We build complete private practices. We've worked with therapists and PMHNPs through the entire launch process — credentialing, billing, marketing, the whole thing.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">01</div>
+          <div class="feat-title">Show Your Rates Clearly</div>
+          <div class="feat-desc">No guessing game. Transparency builds trust and pre-qualifies the right clients before they even contact you.</div>
+        </div>
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">02</div>
+          <div class="feat-title">Speak to Your Ideal Clients</div>
+          <div class="feat-desc">Not everyone. Targeted messaging that speaks directly to the people you're best suited to help.</div>
+        </div>
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">03</div>
+          <div class="feat-title">Simple Booking Flow</div>
+          <div class="feat-desc">Psychology Today integration optional. Make it effortless to book a consultation from any device.</div>
+        </div>
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">04</div>
+          <div class="feat-title">Build Trust Professionally</div>
+          <div class="feat-desc">Professional design and authentic messaging that converts website visitors into actual client inquiries.</div>
+        </div>
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">05</div>
+          <div class="feat-title">Rank in Google Locally</div>
+          <div class="feat-desc">SEO fundamentals that help you show up when people in your area search for a therapist or PMHNP.</div>
+        </div>
+        <div class="feat-card scroll-reveal">
+          <div class="feat-num">06</div>
+          <div class="feat-title">Feel Like YOU</div>
+          <div class="feat-desc">Most importantly: it will feel like you, not a template. Your practice, your personality, your clients.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section id="phases" aria-labelledby="phases-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">The 90-Day Program</span>
+        <h2 class="section-title" id="phases-heading">How We Launch Your Practice in 90 Days</h2>
+        <p class="section-sub">A clear, proven roadmap from idea to fully launched private practice. No guesswork.</p>
+      </div>
+      <div class="phases-grid">
+        <div class="phase-card scroll-reveal">
+          <div class="phase-num" aria-hidden="true">1</div>
+          <div class="phase-week">Weeks 1–2</div>
+          <div class="phase-icon" aria-hidden="true">🏗️</div>
+          <div class="phase-title">Foundation</div>
+          <ul class="phase-items">
+            <li class="phase-item">Gather credentials & documentation</li>
+            <li class="phase-item">Determine niche, rates, insurance vs. cash-pay</li>
+            <li class="phase-item">Set up LLC, EIN, business structure</li>
+            <li class="phase-item">Initial strategy calls</li>
+          </ul>
+        </div>
+        <div class="phase-card scroll-reveal">
+          <div class="phase-num" aria-hidden="true">2</div>
+          <div class="phase-week">Weeks 3–4</div>
+          <div class="phase-icon" aria-hidden="true">⚙️</div>
+          <div class="phase-title">Infrastructure</div>
+          <ul class="phase-items">
+            <li class="phase-item">Credentialing applications submitted</li>
+            <li class="phase-item">EHR/billing system selected & setup</li>
+            <li class="phase-item">Professional website launched</li>
+            <li class="phase-item">Insurance paneling guidance</li>
+          </ul>
+        </div>
+        <div class="phase-card scroll-reveal">
+          <div class="phase-num" aria-hidden="true">3</div>
+          <div class="phase-week">Weeks 5–8</div>
+          <div class="phase-icon" aria-hidden="true">📣</div>
+          <div class="phase-title">Marketing</div>
+          <ul class="phase-items">
+            <li class="phase-item">Marketing strategy developed</li>
+            <li class="phase-item">Initial patient acquisition begins</li>
+            <li class="phase-item">Website optimization from data</li>
+            <li class="phase-item">Weekly coaching calls ongoing</li>
+          </ul>
+        </div>
+        <div class="phase-card scroll-reveal">
+          <div class="phase-num" aria-hidden="true">4</div>
+          <div class="phase-week">Weeks 9–12</div>
+          <div class="phase-icon" aria-hidden="true">🎯</div>
+          <div class="phase-title">Launch & Scale</div>
+          <ul class="phase-items">
+            <li class="phase-item">First patients booked</li>
+            <li class="phase-item">Credentialing approvals coming in</li>
+            <li class="phase-item">Caseload actively filling</li>
+            <li class="phase-item">Ready to scale further</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phases-result scroll-reveal" role="status">
+        🎉 Fully launched, credentialed, and taking patients in 90 days
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="results" aria-labelledby="results-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">Real Results</span>
+        <h2 class="section-title" id="results-heading">See What's Possible</h2>
+        <p class="section-sub">Real outcomes from clinicians who went through the program.</p>
+      </div>
+      <div class="cs-grid">
+        <div class="cs-card scroll-reveal">
+          <span class="cs-tag">Delaware PMHNP</span>
+          <div class="cs-row">
+            <div>
+              <div class="cs-col-label">Challenge</div>
+              <div class="cs-col-val">Overwhelmed by the business side. Didn't know where to start with credentialing, billing, or getting clients.</div>
+            </div>
+            <div>
+              <div class="cs-col-label">Solution Used</div>
+              <div class="cs-col-val">90-Day Launch Program + Website + Performance-Based Marketing</div>
+            </div>
+          </div>
+          <div class="cs-result">
+            <div class="cs-result-label">🏆 Result</div>
+            <div class="cs-result-val">Launched in 87 days. First patients booked within 2 weeks of going live. On track to $100k+ first year.</div>
+          </div>
+          <div class="cs-quote">
+            <blockquote>"Having someone who actually understands credentialing and marketing made all the difference. My caseload is filling faster than I ever expected."</blockquote>
+            <cite>— PMHNP, Delaware</cite>
+          </div>
+        </div>
+        <div class="cs-card scroll-reveal">
+          <span class="cs-tag">Licensed Therapist, LCSW</span>
+          <div class="cs-row">
+            <div>
+              <div class="cs-col-label">Challenge</div>
+              <div class="cs-col-val">Had a website that looked "fine" but wasn't converting. Getting traffic but zero inquiries for 6 months.</div>
+            </div>
+            <div>
+              <div class="cs-col-label">Solution Used</div>
+              <div class="cs-col-val">Website Redesign Package + Performance-Based Marketing</div>
+            </div>
+          </div>
+          <div class="cs-result">
+            <div class="cs-result-label">🏆 Result</div>
+            <div class="cs-result-val">12 new client inquiries in first 30 days post-launch. Caseload full within 8 weeks of new site going live.</div>
+          </div>
+          <div class="cs-quote">
+            <blockquote>"I had no idea my old website was the problem. Within a month of the new site launching, I was turning clients away."</blockquote>
+            <cite>— LCSW, Private Practice</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WORK WITH -->
+  <section id="who" aria-labelledby="who-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">Who We Help</span>
+        <h2 class="section-title" id="who-heading">We Specialize in Private Practice Therapists & Psychiatric Nurse Practitioners</h2>
+        <p class="section-sub">We work with three types of clinicians. Which one sounds like you?</p>
+      </div>
+      <div class="who-grid">
+        <div class="who-card scroll-reveal">
+          <div class="who-num" aria-hidden="true">01</div>
+          <div class="who-title">Already Established (Need a Website)</div>
+          <div class="who-traits">
+            <div class="who-trait">Licensed, credentialed, maybe in a group practice</div>
+            <div class="who-trait">Need a professional website to attract solo clients</div>
+            <div class="who-trait">Tired of relying on directories alone</div>
+          </div>
+          <div class="who-solution">
+            <div class="who-solution-label">Recommended Solution</div>
+            <div class="who-solution-text">Website Design — $300</div>
+          </div>
+        </div>
+        <div class="who-card scroll-reveal">
+          <div class="who-num" aria-hidden="true">02</div>
+          <div class="who-title">Launching Solo (Need Everything)</div>
+          <div class="who-traits">
+            <div class="who-trait">Licensed but haven't launched yet</div>
+            <div class="who-trait">Overwhelmed by the business side</div>
+            <div class="who-trait">Need a complete roadmap and guide</div>
+          </div>
+          <div class="who-solution">
+            <div class="who-solution-label">Recommended Solution</div>
+            <div class="who-solution-text">Launch Complete — $1,500</div>
+          </div>
+        </div>
+        <div class="who-card scroll-reveal">
+          <div class="who-num" aria-hidden="true">03</div>
+          <div class="who-title">Ready to Scale (Need Patients)</div>
+          <div class="who-traits">
+            <div class="who-trait">Launched but caseload isn't full yet</div>
+            <div class="who-trait">Need patient acquisition without upfront cost</div>
+            <div class="who-trait">Ready to grow but not spend on ads yourself</div>
+          </div>
+          <div class="who-solution">
+            <div class="who-solution-label">Recommended Solution</div>
+            <div class="who-solution-text">Performance-Based Marketing — $100/patient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING OVERVIEW -->
+  <section id="pricing-section" aria-labelledby="pricing-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">Pricing</span>
+        <h2 class="section-title" id="pricing-heading">Simple, Transparent Pricing</h2>
+        <p class="section-sub">No hidden fees. No surprises. Choose the package that fits where you are right now.</p>
+      </div>
+      <div style="display:flex;justify-content:center;margin-bottom:3rem">
+        <div class="pricing-tabs" role="tablist" aria-label="Pricing categories">
+          <button class="pricing-tab active" role="tab" aria-selected="true" onclick="switchTab('website')">Website Design</button>
+          <button class="pricing-tab" role="tab" aria-selected="false" onclick="switchTab('launch')">Launch Program</button>
+          <button class="pricing-tab" role="tab" aria-selected="false" onclick="switchTab('marketing')">Marketing</button>
+        </div>
+      </div>
+
+      <!-- Website Pricing -->
+      <div id="tab-website" class="pricing-panel active" role="tabpanel">
+        <div class="pricing-grid">
+          <div class="price-card scroll-reveal">
+            <span class="price-badge badge-starter">New</span>
+            <div class="price-name">Website Design</div>
+            <div class="price-amount">$300</div>
+            <div class="price-period">One-time project</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Custom website design</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Mobile responsive</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Online booking integration</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>SEO basics included</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>2 rounds of revisions</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>30 days of support</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a>
+          </div>
+          <div class="price-card popular scroll-reveal" aria-label="Website Revamp">
+            <span class="price-badge badge-popular">Revamp</span>
+            <div class="price-name">Website Revamp</div>
+            <div class="price-amount">$219</div>
+            <div class="price-period">One-time project (existing sites)</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Website audit (identify issues)</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Redesign of existing site</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Mobile optimization</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Booking integration (if needed)</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>SEO optimization</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>2 rounds of revisions</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>30 days of support</li>
+            </ul>
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Started</a>
+          </div>
+          <div class="price-card scroll-reveal">
+            <span class="price-badge badge-premium">Add-On</span>
+            <div class="price-name">Website Management</div>
+            <div class="price-amount">$50<span style="font-size:1.2rem;font-weight:400">/mo</span></div>
+            <div class="price-period">Ongoing support (optional add-on)</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Content updates included</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Blog post management</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Ongoing SEO optimization</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Website maintenance &amp; security</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Priority email support</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Monthly performance reports</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Launch Pricing -->
+      <div id="tab-launch" class="pricing-panel" role="tabpanel">
+        <div class="pricing-grid">
+          <div class="price-card scroll-reveal">
+            <span class="price-badge badge-starter">Essentials</span>
+            <div class="price-name">Launch Essentials</div>
+            <div class="price-amount">$1,200</div>
+            <div class="price-period">90-day program (existing website)</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Credentialing guidance &amp; support</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Billing &amp; EHR setup support</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>4 weekly coaching calls</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Email support throughout</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>90-day structured timeline</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Insurance paneling</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Admin workflow setup</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a>
+          </div>
+          <div class="price-card popular scroll-reveal" aria-label="Most popular">
+            <span class="price-badge badge-popular">⭐ Most Popular</span>
+            <div class="price-name">Launch Complete</div>
+            <div class="price-amount">$1,500</div>
+            <div class="price-period">90-day program (launching from scratch)</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Everything in Launch Essentials</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Professional website included ($300 value)</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Custom website design</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Mobile responsive</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>Online booking integration</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>SEO basics included</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>2 rounds of revisions</li>
+              <li class="price-feat"><span class="price-feat-icon white" aria-hidden="true">✓</span>30 days of website support</li>
+            </ul>
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Started</a>
+          </div>
+          <div class="price-card scroll-reveal">
+            <span class="price-badge badge-premium">Add-On</span>
+            <div class="price-name">Performance Marketing</div>
+            <div class="price-amount">$100<span style="font-size:1.2rem;font-weight:400">/patient</span></div>
+            <div class="price-period">Standalone — add anytime</div>
+            <div class="price-divider"></div>
+            <ul class="price-features">
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>We handle all marketing costs</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>We acquire patients for you</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>No upfront cost</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Ads, SEO, content, outreach</li>
+              <li class="price-feat"><span class="price-feat-icon blue" aria-hidden="true">✓</span>Minimum 5 patients/month</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing Pricing -->
+      <div id="tab-marketing" class="pricing-panel" role="tabpanel">
+        <div class="perf-card scroll-reveal">
+          <div class="perf-main">
+            <div class="price-badge badge-starter" style="margin-bottom:.75rem">Performance-Based</div>
+            <div class="price-name" style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem">Patient Acquisition</div>
+            <div class="price-amount" style="font-size:3rem;color:var(--blue)">$100<span style="font-size:1.2rem;font-weight:400;color:var(--gray-600)"> / patient</span></div>
+            <div class="price-period" style="font-size:.9rem;color:var(--gray-500);margin-bottom:1rem">No upfront cost</div>
+            <p style="font-size:.875rem;color:var(--gray-600);line-height:1.6">We acquire patients for you using ads, SEO, content, and outreach. You only pay when a patient books. We cover all marketing costs.</p>
+          </div>
+          <div class="perf-how">
+            <h4>What We Handle</h4>
+            <ul>
+              <li>All advertising costs (Google, Meta)</li>
+              <li>SEO content & local optimization</li>
+              <li>Direct outreach campaigns</li>
+              <li>Landing page optimization</li>
+              <li>Monthly strategy & reporting</li>
+              <li>Minimum 5 patients/month guarantee</li>
+            </ul>
+          </div>
+          <div class="perf-cta">
+            <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Let's Fill Your Caseload</a>
+            <p>No upfront cost.<br>You only pay per booking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-section" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-center scroll-reveal">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know before getting started.</p>
+      </div>
+      <div class="faq-grid" id="faq-list">
+        <!-- dynamically rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="cta-final" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner">
+        <h2 class="cta-title" id="cta-heading">Ready to Launch Your Private Practice?</h2>
+        <p class="cta-sub">Stop wasting time and money on the wrong vendors. Let's build your practice the right way. Schedule a free consultation to see which path is right for you.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Book Your Free Consultation</a>
+          <a href="#" class="btn btn-outline btn-lg" onclick="showPage('services')">Learn More</a>
+        </div>
+        <p class="cta-email">Questions? Email us at <a href="mailto:hello@practicelaunchlabs.com">hello@practicelaunchlabs.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">We've Been Where You Are</h1>
+      <p class="page-hero-sub">Real experience launching private practices. Real results for clinicians.</p>
+    </div>
+  </div>
+
+  <div class="about-story">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-sidebar">
+          <div class="about-photo" aria-label="Professional photo placeholder">
+            👤
+          </div>
+          <div class="about-quick">
+            <div class="about-quick-item"><span aria-hidden="true">📍</span><span>United States</span></div>
+            <div class="about-quick-item"><span aria-hidden="true">🎓</span><strong>Practice Launch Specialist</strong></div>
+            <div class="about-quick-item"><span aria-hidden="true">💼</span><span>Therapist & PMHNP focused</span></div>
+            <div class="about-quick-item"><span aria-hidden="true">✅</span><span>90-day proven process</span></div>
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="section-label">Our Story</span>
+          <h2>Built for Clinicians. By Someone Who Gets It.</h2>
+          <p>I'm [Your Name], and I've worked with therapists and psychiatric nurse practitioners through every stage of launching a private practice. I've attended credentialing meetings. I've sat through billing and coding sessions. I've helped set up EHRs, insurance paneling, and marketing strategies. I've seen what works and what doesn't.</p>
+          <p>Most importantly, I've seen how many talented therapists struggle to fill their caseload — not because they're bad at therapy, but because their website doesn't do the work for them, or they're overwhelmed by the business side of launching.</p>
+          <p>That's why I started this. To build websites that actually convert for mental health practitioners. And then to expand into full practice launch support — because I realized the website was only part of the problem.</p>
+          <p>Now I guide clinicians through the entire launch process. From credentialing to billing to marketing to their first patients. I've helped therapists and PMHNPs launch in 90 days and start seeing patients.</p>
+          <p><strong>My mission: Help clinicians launch profitable private practices without the overwhelm, wasted money, and wrong choices.</strong></p>
+          <div style="margin-top:2.5rem">
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')">Book Your Free Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:var(--gray-50);padding:clamp(4rem,8vw,6rem) 0" aria-labelledby="values-heading">
+    <div class="container">
+      <div class="section-center">
+        <span class="section-label">What We Believe</span>
+        <h2 class="section-title" id="values-heading">Our Values</h2>
+      </div>
+      <div class="values-grid" style="margin-top:2.5rem">
+        <div class="value-card">
+          <div class="value-icon" aria-hidden="true">🎨</div>
+          <div class="value-title">Your website should reflect your expertise, not a template</div>
+          <div class="value-desc">Every clinician is different. Your website should tell your story and speak to the specific clients you're best suited to help.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" aria-hidden="true">💰</div>
+          <div class="value-title">Pricing should be clear — no guessing game</div>
+          <div class="value-desc">Clients who know your rates upfront are better qualified and less likely to ghost. Transparency is a feature, not a risk.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" aria-hidden="true">🎯</div>
+          <div class="value-title">Your ideal clients should feel like you're speaking directly to them</div>
+          <div class="value-desc">The best websites speak to a specific person, not everyone. Generic messaging gets ignored. Specific messaging converts.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" aria-hidden="true">🛤️</div>
+          <div class="value-title">The business side shouldn't be harder than the clinical side</div>
+          <div class="value-desc">You went to school to help people, not to figure out EHRs and credentialing. We make the business side as straightforward as possible.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta-final" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue));text-align:center;padding:clamp(4rem,8vw,6rem) 0">
+    <div class="container">
+      <h2 class="cta-title">Ready to Stop Leaving Money on the Table?</h2>
+      <p class="cta-sub" style="margin:0 auto 2rem">If you're ready to stop leaving money on the table and start filling your caseload, let's talk.</p>
+      <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Book Your Free Consultation</a>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════════════════ -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Our Services</h1>
+      <p class="page-hero-sub">Everything you need to launch and scale your private practice — from your first website to a full caseload.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--white)">
+    <div class="container">
+      <!-- Service 1 -->
+      <div class="service-detail">
+        <div class="service-detail-inner">
+          <div>
+            <span class="service-label">Service 01</span>
+            <h2 class="service-title">Professional Website Design</h2>
+            <p class="service-desc">A conversion-focused website designed specifically for therapists and psychiatric nurse practitioners. Not a template. Not generic. Designed to get you clients.</p>
+            <div class="service-items">
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🎨</div><div class="service-item-title">Professional Design</div><div class="service-item-desc">Clean, modern — no templates or cookie-cutter layouts.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🎯</div><div class="service-item-title">Clear Positioning</div><div class="service-item-desc">Your ideal clients know immediately you're the right fit.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">✍️</div><div class="service-item-title">Conversion Copy</div><div class="service-item-desc">Every word moves visitors toward booking a consultation.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📱</div><div class="service-item-title">Mobile Responsive</div><div class="service-item-desc">Looks perfect on phones, tablets, and desktops.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🔍</div><div class="service-item-title">SEO Basics</div><div class="service-item-desc">Set up so Google can find you for local searches.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📅</div><div class="service-item-title">Online Booking</div><div class="service-item-desc">Psychology Today integration or direct booking.</div></div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+              <a href="#" class="btn btn-primary" onclick="showPage('contact')">Build My Website</a>
+              <span style="font-size:.9rem;color:var(--gray-600)">Starting at $300</span>
+            </div>
+          </div>
+          <div class="service-visual">
+            <div class="sv-metric"><div class="sv-metric-num">3–4</div><div class="sv-metric-label">Weeks to launch</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">$300</div><div class="sv-metric-label">Website Design</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">30 days</div><div class="sv-metric-label">Post-launch support</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">2 rounds</div><div class="sv-metric-label">Revisions included</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-detail" style="background:var(--gray-50);margin:0 calc(-1*var(--px));padding-left:var(--px);padding-right:var(--px)">
+        <div class="service-detail-inner reverse">
+          <div>
+            <span class="service-label">Service 02</span>
+            <h2 class="service-title">Complete Practice Launch Program</h2>
+            <p class="service-desc">A done-with-you program that guides you through every step of launching your private practice in 90 days. Choose Launch Essentials ($1,200) if you already have a website, or Launch Complete ($1,500) which includes a professional website.</p>
+            <div class="service-items">
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📋</div><div class="service-item-title">Credentialing Guidance</div><div class="service-item-desc">Insurance applications, paneling, and approvals.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">💻</div><div class="service-item-title">Billing & EHR Setup</div><div class="service-item-desc">Select and set up the right systems for your practice.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🏢</div><div class="service-item-title">Business Setup</div><div class="service-item-desc">LLC, EIN, business structure, and compliance.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📣</div><div class="service-item-title">Marketing Strategy</div><div class="service-item-desc">Developed specifically to fill your caseload.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📞</div><div class="service-item-title">Weekly Coaching Calls</div><div class="service-item-desc">Regular check-ins to keep you on track.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🤝</div><div class="service-item-title">Done-With-You Support</div><div class="service-item-desc">You're guided through every step. Not alone.</div></div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+              <a href="#" class="btn btn-primary" onclick="showPage('contact')">Start My Launch Program</a>
+              <span style="font-size:.9rem;color:var(--gray-600)">Starting at $1,200</span>
+            </div>
+          </div>
+          <div class="service-visual">
+            <div class="sv-metric"><div class="sv-metric-num">90 days</div><div class="sv-metric-label">To fully launched</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">$1,200–$1,500</div><div class="sv-metric-label">Pricing range</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">4–8</div><div class="sv-metric-label">Coaching calls included</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">100%</div><div class="sv-metric-label">Done-with-you support</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-detail">
+        <div class="service-detail-inner">
+          <div>
+            <span class="service-label">Service 03</span>
+            <h2 class="service-title">Patient Acquisition (Performance-Based)</h2>
+            <p class="service-desc">We acquire patients for you using ads, SEO, and outreach. You only pay $100 per new patient booking. We cover all marketing costs. Zero risk.</p>
+            <div class="service-items">
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">💰</div><div class="service-item-title">We Handle All Costs</div><div class="service-item-desc">We cover all marketing expenses — you pay per booking.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">📡</div><div class="service-item-title">Multiple Channels</div><div class="service-item-desc">Ads, SEO, content, direct outreach — what works, we use.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">👥</div><div class="service-item-title">Patient Acquisition</div><div class="service-item-desc">We acquire patients and deliver them ready to book.</div></div>
+              <div class="service-item"><div class="service-item-icon" aria-hidden="true">🔄</div><div class="service-item-title">Ongoing Optimization</div><div class="service-item-desc">Continuously test and optimize for more patients.</div></div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+              <a href="#" class="btn btn-primary" onclick="showPage('contact')">Let's Fill Your Caseload</a>
+              <span style="font-size:.9rem;color:var(--gray-600)">$100 per patient booking</span>
+            </div>
+          </div>
+          <div class="service-visual">
+            <div class="sv-metric"><div class="sv-metric-num">$100</div><div class="sv-metric-label">Per patient booking</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">$0</div><div class="sv-metric-label">Upfront cost to you</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">5+</div><div class="sv-metric-label">Patients/month minimum</div></div>
+            <div class="sv-metric"><div class="sv-metric-num">100%</div><div class="sv-metric-label">Risk-free model</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:linear-gradient(135deg,var(--blue-deep),var(--blue));text-align:center;padding:clamp(4rem,8vw,6rem) 0">
+    <div class="container">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-sub" style="margin:0 auto 2rem">Book a free consultation and we'll recommend the right service for where you are right now.</p>
+      <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Book Your Free Consultation</a>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     PRICING PAGE
+════════════════════════════════════════════════════ -->
+<div id="page-pricing" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Simple, Transparent Pricing</h1>
+      <p class="page-hero-sub">No hidden fees. No surprises. Pick the package that fits where you are right now.</p>
+    </div>
+  </div>
+  <div style="padding:clamp(4rem,8vw,6rem) 0">
+    <div class="container">
+      <!-- Re-use same pricing content -->
+      <div style="display:flex;justify-content:center;margin-bottom:3rem">
+        <div class="pricing-tabs" role="tablist" aria-label="Pricing categories">
+          <button class="pricing-tab active" role="tab" onclick="switchTabP('pwebsite')">Website Design</button>
+          <button class="pricing-tab" role="tab" onclick="switchTabP('plaunch')">Launch Program</button>
+          <button class="pricing-tab" role="tab" onclick="switchTabP('pmarketing')">Marketing</button>
+        </div>
+      </div>
+
+      <div id="tab-pwebsite" class="pricing-panel active" role="tabpanel">
+        <div class="pricing-grid">
+          <div class="price-card"><span class="price-badge badge-starter">New</span><div class="price-name">Website Design</div><div class="price-amount">$300</div><div class="price-period">One-time project</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon blue">✓</span>Custom website design</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Mobile responsive</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Online booking integration</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>SEO basics included</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>2 rounds of revisions</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>30 days of support</li></ul><a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a></div>
+          <div class="price-card popular"><span class="price-badge badge-popular">Revamp</span><div class="price-name">Website Revamp</div><div class="price-amount">$219</div><div class="price-period">One-time project (existing sites)</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon white">✓</span>Website audit (identify issues)</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Redesign of existing site</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Mobile optimization</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Booking integration (if needed)</li><li class="price-feat"><span class="price-feat-icon white">✓</span>SEO optimization</li><li class="price-feat"><span class="price-feat-icon white">✓</span>2 rounds of revisions &amp; 30 days support</li></ul><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Started</a></div>
+          <div class="price-card"><span class="price-badge badge-premium">Add-On</span><div class="price-name">Website Management</div><div class="price-amount">$50<span style="font-size:1.2rem;font-weight:400">/mo</span></div><div class="price-period">Ongoing support (optional add-on)</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon blue">✓</span>Content updates included</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Blog post management</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Ongoing SEO optimization</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Website maintenance &amp; security</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Priority email support</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Monthly performance reports</li></ul><a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a></div>
+        </div>
+      </div>
+      <div id="tab-plaunch" class="pricing-panel" role="tabpanel">
+        <div class="pricing-grid">
+          <div class="price-card"><span class="price-badge badge-starter">Essentials</span><div class="price-name">Launch Essentials</div><div class="price-amount">$1,200</div><div class="price-period">90-day program (existing website)</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon blue">✓</span>Credentialing guidance &amp; support</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Billing &amp; EHR setup support</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>4 weekly coaching calls</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Email support throughout</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>90-day structured timeline</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Insurance paneling</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Admin workflow setup</li></ul><a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a></div>
+          <div class="price-card popular"><span class="price-badge badge-popular">⭐ Most Popular</span><div class="price-name">Launch Complete</div><div class="price-amount">$1,500</div><div class="price-period">90-day program (launching from scratch)</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon white">✓</span>Everything in Launch Essentials</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Professional website included ($300 value)</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Custom website design</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Mobile responsive</li><li class="price-feat"><span class="price-feat-icon white">✓</span>Online booking integration</li><li class="price-feat"><span class="price-feat-icon white">✓</span>SEO basics included</li><li class="price-feat"><span class="price-feat-icon white">✓</span>2 rounds of revisions</li><li class="price-feat"><span class="price-feat-icon white">✓</span>30 days of website support</li></ul><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Started</a></div>
+          <div class="price-card"><span class="price-badge badge-premium">Add-On</span><div class="price-name">Performance Marketing</div><div class="price-amount">$100<span style="font-size:1.1rem">/pt</span></div><div class="price-period">Standalone — add anytime</div><div class="price-divider"></div><ul class="price-features"><li class="price-feat"><span class="price-feat-icon blue">✓</span>We handle all marketing costs</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>We acquire patients for you</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>No upfront cost</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Ads, SEO, content, outreach</li><li class="price-feat"><span class="price-feat-icon blue">✓</span>Minimum 5 patients/month</li></ul><a href="#" class="btn btn-ghost" onclick="showPage('contact')">Get Started</a></div>
+        </div>
+      </div>
+      <div id="tab-pmarketing" class="pricing-panel" role="tabpanel">
+        <div class="perf-card">
+          <div class="perf-main"><div class="price-name" style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem">Patient Acquisition</div><div class="price-amount" style="font-size:3rem;color:var(--blue)">$100<span style="font-size:1.2rem;font-weight:400;color:var(--gray-600)"> / patient</span></div><div class="price-period" style="font-size:.9rem;color:var(--gray-500);margin-bottom:1rem">No upfront cost</div><p style="font-size:.875rem;color:var(--gray-600);line-height:1.6">We acquire patients for you. You only pay when a patient books.</p></div>
+          <div class="perf-how"><h4>What We Handle</h4><ul><li>All advertising costs</li><li>SEO & content creation</li><li>Direct outreach campaigns</li><li>Landing page optimization</li><li>Minimum 5 patients/month</li></ul></div>
+          <div class="perf-cta"><a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Let's Talk</a><p>No upfront cost. Pay per booking.</p></div>
+        </div>
+      </div>
+
+      <!-- Pricing FAQ -->
+      <div style="margin-top:4rem">
+        <h3 style="font-family:var(--font-display);font-size:1.75rem;margin-bottom:2rem;text-align:center">Pricing Questions</h3>
+        <div class="faq-grid" id="pricing-faq"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem">
+        <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Schedule a Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     FAQ PAGE
+════════════════════════════════════════════════════ -->
+<div id="page-faq" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Frequently Asked Questions</h1>
+      <p class="page-hero-sub">Everything you need to know. If you don't find your answer, reach out directly.</p>
+    </div>
+  </div>
+  <div style="padding:clamp(4rem,8vw,6rem) 0">
+    <div class="container">
+      <div class="faq-grid" id="full-faq"></div>
+      <div style="text-align:center;margin-top:3rem">
+        <p style="font-size:1.05rem;color:var(--gray-600);margin-bottom:1.25rem">Didn't find your answer?</p>
+        <a href="#" class="btn btn-primary" onclick="showPage('contact')">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Let's Get Your Practice Launched</h1>
+      <p class="page-hero-sub">Book your free 30-minute consultation. No pressure, no obligation.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-sidebar">
+        <div class="contact-info-box">
+          <div class="contact-info-title">How It Works</div>
+          <div class="steps-list">
+            <div class="step-row">
+              <div class="step-circle" aria-label="Step 1">1</div>
+              <div class="step-body">
+                <h4>Book Your Free Consultation</h4>
+                <p>Schedule a 30-minute call. We'll discuss your situation and answer your questions.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-circle" aria-label="Step 2">2</div>
+              <div class="step-body">
+                <h4>Get a Personalized Plan</h4>
+                <p>After the call, you'll receive a personalized plan with specific recommendations.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-circle" aria-label="Step 3">3</div>
+              <div class="step-body">
+                <h4>Decide If We're a Fit</h4>
+                <p>No pressure. If you want to move forward, we'll discuss which package makes sense.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info-box">
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:1rem">Get In Touch</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem">
+              <span aria-hidden="true">📧</span>
+              <a href="mailto:hello@practicelaunchlabs.com" style="color:var(--blue)">hello@practicelaunchlabs.com</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem">
+              <span aria-hidden="true">📞</span>
+              <a href="tel:+10000000000" style="color:var(--blue)">[Your Phone Number]</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;font-size:.875rem;color:var(--gray-500)">
+              <span aria-hidden="true">⏱️</span>
+              <span>We typically respond within 24 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-box">
+        <div class="form-title">Book Your Free Consultation</div>
+        <p class="form-sub">Fill out the form below and we'll reach out to schedule your call.</p>
+        <form id="contact-form" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="license">License Type <span class="required" aria-hidden="true">*</span></label>
+            <select id="license" name="license" required>
+              <option value="">Select your license type</option>
+              <option>LCSW</option>
+              <option>LMFT</option>
+              <option>LPC</option>
+              <option>PMHNP</option>
+              <option>Psychologist (PhD/PsyD)</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stage">Current Stage <span class="required" aria-hidden="true">*</span></label>
+            <select id="stage" name="stage" required>
+              <option value="">Where are you in the process?</option>
+              <option>Just licensed — haven't launched yet</option>
+              <option>Planning to launch in the next 3 months</option>
+              <option>Ready to launch now</option>
+              <option>Already launched — need more clients</option>
+              <option>Already launched — need a better website</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Situation</label>
+            <textarea id="message" name="message" placeholder="What's your biggest challenge right now? What would a successful launch look like for you?" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:.5rem">Send My Request</button>
+          <p class="form-note" style="text-align:center;margin-top:.75rem">We'll respond within 24 hours to schedule your call.</p>
+          <div class="form-success" id="form-success" role="status" aria-live="polite">
+            🎉 Thanks! We'll reach out within 24 hours to schedule your free consultation.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">Practice Launch <span>Labs</span></div>
+        <p class="footer-desc">We help therapists and psychiatric nurse practitioners launch profitable private practices in 90 days. From credentialing to clients.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <div class="footer-links">
+          <a href="#" class="footer-link" onclick="showPage('home')">Home</a>
+          <a href="#" class="footer-link" onclick="showPage('about')">About</a>
+          <a href="#" class="footer-link" onclick="showPage('services')">Services</a>
+          <a href="#" class="footer-link" onclick="showPage('pricing')">Pricing</a>
+          <a href="#" class="footer-link" onclick="showPage('faq')">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <div class="footer-links">
+          <a href="#" class="footer-link" onclick="showPage('contact')">Website Design</a>
+          <a href="#" class="footer-link" onclick="showPage('contact')">90-Day Launch Program</a>
+          <a href="#" class="footer-link" onclick="showPage('contact')">Patient Acquisition</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="mailto:hello@practicelaunchlabs.com" class="footer-link">hello@practicelaunchlabs.com</a>
+          <a href="tel:+10000000000" class="footer-link">[Your Phone]</a>
+          <a href="#" class="footer-link" onclick="showPage('contact')">Book a Call</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Practice Launch Labs. All rights reserved.</p>
+      <p class="footer-copy">Built for therapists & PMHNPs who are ready to launch.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────── -->
+<script>
+/* ── FAQ Data ── */
+const faqs = [
+  { q: "How long does the website build take?", a: "Typically 3–4 weeks from start to launch, depending on how quickly you provide feedback and content." },
+  { q: "Can you integrate with Psychology Today?", a: "Yes. We can set up Psychology Today integration, Google integration, or direct online booking — or a combination." },
+  { q: "Do you handle ongoing maintenance?", a: "Yes, that's included in the support packages. Website updates, security, backups — all handled for you." },
+  { q: "What if I already have a website?", a: "We'll audit it first. If it's salvageable, we can redesign and optimize it. If it needs to be rebuilt from scratch, we'll rebuild it." },
+  { q: "What's included in the 90-Day Launch Program?", a: "Credentialing guidance, billing/EHR setup, professional website, weekly coaching calls (4–8 depending on package), and marketing strategy. We guide you through every step." },
+  { q: "How much does the Launch Program cost?", a: "Starting at $1,200 for Launch Essentials (with existing website). $1,500 for Launch Complete which includes a professional website." },
+  { q: "Can I do just the website without the full launch program?", a: "Yes. Website Design starts at $300. Website Revamp (for existing sites) is $219. Website Management is $50/month as an optional add-on." },
+  { q: "How does the performance-based marketing work?", a: "We acquire patients for you using ads, SEO, content, and outreach. You pay $100 per new patient booking. We cover all marketing costs upfront — you only pay when patients book." },
+  { q: "What if I don't get 5 patients per month?", a: "We adjust strategy. If it's not working, we pivot to different channels or messaging until we find what works for your specific practice and location." },
+  { q: "How long does credentialing take?", a: "Typically 4–8 weeks depending on insurance companies and your documentation. We guide you through the process to speed it up as much as possible." },
+  { q: "Can I start with the Launch Program and add marketing later?", a: "Yes. Many clients start with Launch Essentials ($1,200), then add performance-based marketing ($100/patient) once they're credentialed and ready to see patients." },
+  { q: "Do you handle insurance paneling?", a: "We guide you through the process and connect you with specialists if needed. Our focus is your overall launch strategy and making sure nothing falls through the cracks." },
+];
+
+const pricingFaqs = [
+  { q: "Can I upgrade or downgrade later?", a: "Yes. You can upgrade to a higher package at any time. Just reach out and we'll discuss the best path forward." },
+  { q: "What payment methods do you accept?", a: "We accept all major credit cards, bank transfers, and can arrange payment plans for larger packages." },
+  { q: "Is there a long-term contract?", a: "No long-term contracts. You can cancel anytime, though we think you'll love working with us and the results you see." },
+  { q: "Can I combine services?", a: "Yes. Many clients combine website design with the launch program, or add performance-based marketing after their launch." },
+];
+
+/* ── Render FAQ ── */
+function renderFAQ(data, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = data.map((item, i) => `
+    <div class="faq-item" id="faq-${containerId}-${i}">
+      <button class="faq-q" onclick="toggleFAQ('faq-${containerId}-${i}')" aria-expanded="false">
+        <span>${item.q}</span>
+        <span class="faq-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="faq-a" id="faq-a-${containerId}-${i}" role="region">${item.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open', !isOpen);
+  el.querySelector('.faq-q').setAttribute('aria-expanded', String(!isOpen));
+}
+
+/* ── Pricing Tabs ── */
+function switchTab(name) {
+  document.querySelectorAll('#page-home .pricing-tab').forEach((t,i) => {
+    const tabNames = ['website','launch','marketing'];
+    t.classList.toggle('active', tabNames[i] === name);
+    t.setAttribute('aria-selected', String(tabNames[i] === name));
+  });
+  ['website','launch','marketing'].forEach(n => {
+    const el = document.getElementById('tab-'+n);
+    if (el) el.classList.toggle('active', n === name);
+  });
+}
+
+function switchTabP(name) {
+  document.querySelectorAll('#page-pricing .pricing-tab').forEach((t,i) => {
+    const tabNames = ['pwebsite','plaunch','pmarketing'];
+    t.classList.toggle('active', tabNames[i] === name);
+  });
+  ['pwebsite','plaunch','pmarketing'].forEach(n => {
+    const el = document.getElementById('tab-'+n);
+    if (el) el.classList.toggle('active', n === name);
+  });
+}
+
+/* ── Page Navigation ── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-'+name);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = { home:0, about:1, services:2, pricing:3, faq:4 };
+  const links = document.querySelectorAll('.nav-link');
+  if (map[name] !== undefined) links[map[name]]?.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initScrollReveal();
+  return false;
+}
+
+/* ── Hamburger ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(mobileMenu.classList.contains('open')));
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+/* ── Scroll Effects ── */
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  const btt = document.getElementById('btt');
+  btt.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ── Scroll Reveal ── */
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.scroll-reveal').forEach(el => {
+    if (!el.classList.contains('revealed')) observer.observe(el);
+  });
+}
+
+/* ── Contact Form ── */
+const form = document.getElementById('contact-form');
+if (form) {
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll('[required]').forEach(field => {
+      field.classList.remove('error');
+      if (!field.value.trim()) { field.classList.add('error'); valid = false; }
+    });
+    const emailField = form.querySelector('#email');
+    if (emailField && emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+      emailField.classList.add('error'); valid = false;
+    }
+    if (valid) {
+      document.getElementById('form-success').classList.add('show');
+      form.reset();
+      setTimeout(() => document.getElementById('form-success').classList.remove('show'), 6000);
+    }
+  });
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderFAQ(faqs, 'faq-list');
+  renderFAQ(faqs, 'full-faq');
+  renderFAQ(pricingFaqs, 'pricing-faq');
+  initScrollReveal();
+});
+</script>
+</body>
+</html>
